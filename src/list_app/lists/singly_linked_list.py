@@ -1,6 +1,4 @@
-from http.cookiejar import cut_port_re
-
-from lists.node import Node
+from node import Node
 
 # Add:
 # Head -> 3 <- Tail
