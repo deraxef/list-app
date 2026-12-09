@@ -41,7 +41,7 @@ class SinglyLinkedList:
     def remove_from_beginning(self) -> int | None:
         if self.head is None:
             return None
-        elif self.head.next_node is None:
+        elif self._size == 1:
             value = self.head.value
             self.head, self.tail = None, None
             self._size = 0
@@ -55,19 +55,13 @@ class SinglyLinkedList:
     def remove_from_end(self) -> int | None:
         if self.head is None or self.tail is None:
             return None
-        elif self.head.next_node is None:
+        elif self._size == 1:
             value = self.tail.value
             self.head, self.tail = None, None
             self._size = 0
             return value
 
         self._size -= 1
-
-        # new_tail: Node | None = (
-        #     self.tail.previous_node
-        #     if self.tail.previous_node is not None
-        #     else None
-        # )
 
         current_node: Node = self.head
 
@@ -94,19 +88,21 @@ class SinglyLinkedList:
             self._size -= 1
             return value
 
-        while (next_node := current_node.next_node) is not None:
-            if next_node.value == value:
-                if next_node is self.tail:
+        checked_node = current_node
+        for _ in range(1, self._size):
+            checked_node = checked_node.next_node
+            if checked_node.value == value:
+                if checked_node is self.tail:
                     self.tail = current_node
                     current_node.next_node = None
                 else:
-                    current_node.next_node = next_node.next_node
-                    next_node.next_node = None
+                    current_node.next_node = checked_node.next_node
+
                 self._size -= 1
                 return value
 
             # noinspection PyTypeChecker
-            current_node = current_node.next_node
+            current_node = checked_node
 
         return None
 
@@ -117,7 +113,7 @@ class SinglyLinkedList:
 
         current_node: Node | None = self.head
 
-        while current_node is not None:
+        for _ in range(0, self._size):
             if current_node.value == value:
                 return current_node
             current_node = current_node.next_node
@@ -133,9 +129,9 @@ class SinglyLinkedList:
     def to_list(self) -> list[int]:
         new_list: list = []
 
-        current_node: Node | None = self.head
+        current_node = self.head
 
-        while current_node is not None:
+        for _ in range(0, self._size):
             new_list.append(current_node.value)
             current_node = current_node.next_node
 
