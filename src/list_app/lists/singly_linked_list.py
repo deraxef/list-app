@@ -23,6 +23,8 @@ from .node import Node
 
 
 class SinglyLinkedList:
+    TOP_MARGIN = DIAGRAM_TOP_MARGIN
+
     def __init__(self):
         self.head: Node | None = None
         self.tail: Node | None = None
@@ -140,7 +142,7 @@ class SinglyLinkedList:
         if origin is None:
             origin = imgui.get_cursor_screen_pos()
 
-        origin = imgui.ImVec2(origin.x, origin.y + DIAGRAM_TOP_MARGIN)
+        origin = imgui.ImVec2(origin.x, origin.y + self.TOP_MARGIN)
 
         nodes = list(iter_nodes(self.head))
 

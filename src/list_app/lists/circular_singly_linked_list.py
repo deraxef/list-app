@@ -1,6 +1,6 @@
 from imgui_bundle import imgui
 
-from list_app.application.drawing import draw_wrap_arrow
+from list_app.application.drawing import draw_loop_arrow
 from .node import Node
 from .singly_linked_list import SinglyLinkedList
 
@@ -17,14 +17,12 @@ class CircularSinglyLinkedList(SinglyLinkedList):
         if len(positions) < 2:
             return
 
-        draw_wrap_arrow(
+        draw_loop_arrow(
             draw_list,
             positions[-1],
             positions[0],
             imgui.get_color_u32(imgui.Col_.text),
-            depth=28.0,
-            start_x_fraction=0.35,
-            end_x_fraction=0.35,
+            above=False,
         )
 
     def add_at_beginning(self, value: int) -> None:

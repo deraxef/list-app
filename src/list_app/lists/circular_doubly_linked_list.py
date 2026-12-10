@@ -1,11 +1,14 @@
 from imgui_bundle import imgui
 
 from .doubly_linked_list import DoublyLinkedList
-from list_app.application.drawing import draw_wrap_arrow
+from list_app.application.drawing import DIAGRAM_TOP_MARGIN, draw_loop_arrow
 from .node import Node
 
 
 class CircularDoublyLinkedList(DoublyLinkedList):
+    # Leave room above the chain for the next-pointer loop and the head/tail labels.
+    TOP_MARGIN = DIAGRAM_TOP_MARGIN + 32.0
+
     def _draw_links(
         self,
         draw_list: imgui.ImDrawList,
@@ -19,26 +22,26 @@ class CircularDoublyLinkedList(DoublyLinkedList):
 
         color = imgui.get_color_u32(imgui.Col_.text)
 
-        # Next-pointer wrap: tail -> head.
-        draw_wrap_arrow(
+        # Next-pointer loop: tail -> head, above the chain.
+        draw_loop_arrow(
             draw_list,
             positions[-1],
             positions[0],
             color,
-            depth=28.0,
-            start_x_fraction=0.35,
-            end_x_fraction=0.35,
+            above=True,
+            start_x_fraction=0.8,
+            end_x_fraction=0.2,
         )
 
-        # Previous-pointer wrap: head -> tail.
-        draw_wrap_arrow(
+        # Previous-pointer loop: head -> tail, below the chain.
+        draw_loop_arrow(
             draw_list,
             positions[0],
             positions[-1],
             color,
-            depth=54.0,
-            start_x_fraction=0.65,
-            end_x_fraction=0.65,
+            above=False,
+            start_x_fraction=0.2,
+            end_x_fraction=0.8,
         )
 
     def add_at_beginning(self, value: int) -> None:
