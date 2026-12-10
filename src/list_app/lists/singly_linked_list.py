@@ -136,19 +136,29 @@ class SinglyLinkedList:
     def count_elements(self) -> int:
         return self._size
 
-    def display(self, origin: imgui.ImVec2 | None = None) -> None:
+    def display(
+        self,
+        origin: imgui.ImVec2 | None = None,
+        canvas_height: float | None = None,
+    ) -> None:
         draw_list = imgui.get_window_draw_list()
 
         if origin is None:
             origin = imgui.get_cursor_screen_pos()
 
-        origin = imgui.ImVec2(origin.x, origin.y + self.TOP_MARGIN)
+        if canvas_height is None:
+            top_margin = self.TOP_MARGIN
+        else:
+            top_margin = max(self.TOP_MARGIN, (canvas_height - NODE_HEIGHT) * 0.5)
+
+        origin = imgui.ImVec2(origin.x, origin.y + top_margin)
 
         nodes = list(iter_nodes(self.head))
 
         if not nodes:
+            text_size = imgui.calc_text_size("Empty list")
             draw_list.add_text(
-                origin,
+                imgui.ImVec2(origin.x, origin.y + (NODE_HEIGHT - text_size.y) * 0.5),
                 imgui.get_color_u32(imgui.Col_.text_disabled),
                 "Empty list",
             )
@@ -207,6 +217,18 @@ class SinglyLinkedList:
         text_pos = imgui.ImVec2(
             position.x + (NODE_WIDTH - text_size.x) * 0.5,
             position.y - text_size.y - 6.0,
+        )
+
+        # Opaque chip so links (e.g. circular loops) cannot hide the label.
+        padding = imgui.ImVec2(4.0, 2.0)
+        draw_list.add_rect_filled(
+            imgui.ImVec2(text_pos.x - padding.x, text_pos.y - padding.y),
+            imgui.ImVec2(
+                text_pos.x + text_size.x + padding.x,
+                text_pos.y + text_size.y + padding.y,
+            ),
+            imgui.get_color_u32(imgui.Col_.window_bg),
+            rounding=3.0,
         )
         draw_list.add_text(text_pos, color, text)
 

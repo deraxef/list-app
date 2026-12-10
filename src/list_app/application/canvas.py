@@ -93,10 +93,19 @@ def show(store):
 
     current_list = getattr(store, "current_list", None)
     if current_list is not None and hasattr(current_list, "display"):
-        current_list.display(ImVec2(
-            canvas_origin.x + store.canvas_offset.x,
-            canvas_origin.y + store.canvas_offset.y,
-        ))
+        draw_list.push_clip_rect(
+            canvas_origin,
+            ImVec2(canvas_origin.x + canvas_size.x, canvas_origin.y + canvas_size.y),
+            True,
+        )
+        current_list.display(
+            ImVec2(
+                canvas_origin.x + store.canvas_offset.x,
+                canvas_origin.y + store.canvas_offset.y,
+            ),
+            canvas_size.y,
+        )
+        draw_list.pop_clip_rect()
 
     _draw_pan_hint(draw_list, canvas_origin, canvas_size)
 

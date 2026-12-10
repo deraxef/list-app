@@ -13,5 +13,9 @@ class StackLIFO:
     def pop(self) -> int | None:
         return self.items.remove_from_beginning()
 
-    def display(self, origin: imgui.ImVec2 | None = None) -> None:
-        self.items.display(origin)
+    def display(
+        self,
+        origin: imgui.ImVec2 | None = None,
+        canvas_height: float | None = None,
+    ) -> None:
+        self.items.display(origin, canvas_height)
