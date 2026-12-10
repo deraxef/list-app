@@ -1,3 +1,5 @@
+from imgui_bundle import imgui
+
 from .singly_linked_list import SinglyLinkedList
 
 
@@ -15,3 +17,6 @@ class QueueFIFO:
         if self.items.head is None:
             return None
         return self.items.head.value
+
+    def display(self, origin: imgui.ImVec2 | None = None) -> None:
+        self.items.display(origin)

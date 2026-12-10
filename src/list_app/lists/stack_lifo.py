@@ -1,3 +1,5 @@
+from imgui_bundle import imgui
+
 from .singly_linked_list import SinglyLinkedList
 
 
@@ -10,3 +12,6 @@ class StackLIFO:
 
     def pop(self) -> int | None:
         return self.items.remove_from_beginning()
+
+    def display(self, origin: imgui.ImVec2 | None = None) -> None:
+        self.items.display(origin)

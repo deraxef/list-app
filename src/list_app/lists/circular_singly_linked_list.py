@@ -1,7 +1,32 @@
+from imgui_bundle import imgui
+
+from list_app.application.drawing import draw_wrap_arrow
+from .node import Node
 from .singly_linked_list import SinglyLinkedList
 
 
 class CircularSinglyLinkedList(SinglyLinkedList):
+    def _draw_links(
+        self,
+        draw_list: imgui.ImDrawList,
+        nodes: list[Node],
+        positions: list[imgui.ImVec2],
+    ) -> None:
+        super()._draw_links(draw_list, nodes, positions)
+
+        if len(positions) < 2:
+            return
+
+        draw_wrap_arrow(
+            draw_list,
+            positions[-1],
+            positions[0],
+            imgui.get_color_u32(imgui.Col_.text),
+            depth=28.0,
+            start_x_fraction=0.35,
+            end_x_fraction=0.35,
+        )
+
     def add_at_beginning(self, value: int) -> None:
         super().add_at_beginning(value)
         self.tail.next_node = self.head

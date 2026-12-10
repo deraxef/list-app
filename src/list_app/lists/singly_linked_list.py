@@ -1,3 +1,14 @@
+from imgui_bundle import imgui
+
+from list_app.application.drawing import (
+    DIAGRAM_TOP_MARGIN,
+    NODE_HEIGHT,
+    NODE_WIDTH,
+    draw_arrow,
+    draw_node,
+    iter_nodes,
+    node_positions,
+)
 from .node import Node
 
 # Add:    |[3]|[2]|[1]|[0]|
@@ -123,8 +134,79 @@ class SinglyLinkedList:
     def count_elements(self) -> int:
         return self._size
 
-    def display(self) -> None:
-        pass
+    def display(self, origin: imgui.ImVec2 | None = None) -> None:
+        draw_list = imgui.get_window_draw_list()
+
+        if origin is None:
+            origin = imgui.get_cursor_screen_pos()
+
+        origin = imgui.ImVec2(origin.x, origin.y + DIAGRAM_TOP_MARGIN)
+
+        nodes = list(iter_nodes(self.head))
+
+        if not nodes:
+            draw_list.add_text(
+                origin,
+                imgui.get_color_u32(imgui.Col_.text_disabled),
+                "Empty list",
+            )
+            return
+
+        positions = node_positions(origin, len(nodes))
+
+        for node, position in zip(nodes, positions):
+            draw_node(draw_list, position, node.value)
+
+        self._draw_links(draw_list, nodes, positions)
+        self._draw_markers(draw_list, positions)
+
+    def _draw_links(
+        self,
+        draw_list: imgui.ImDrawList,
+        nodes: list[Node],
+        positions: list[imgui.ImVec2],
+    ) -> None:
+        color = imgui.get_color_u32(imgui.Col_.text)
+        y_offset = NODE_HEIGHT * 0.5
+
+        for index in range(len(nodes) - 1):
+            start = imgui.ImVec2(
+                positions[index].x + NODE_WIDTH,
+                positions[index].y + y_offset,
+            )
+            end = imgui.ImVec2(
+                positions[index + 1].x,
+                positions[index + 1].y + y_offset,
+            )
+            draw_arrow(draw_list, start, end, color)
+
+    def _draw_markers(
+        self,
+        draw_list: imgui.ImDrawList,
+        positions: list[imgui.ImVec2],
+    ) -> None:
+        color = imgui.get_color_u32(imgui.Col_.text_disabled)
+
+        if len(positions) == 1:
+            self._draw_label_above(draw_list, positions[0], "head / tail", color)
+            return
+
+        self._draw_label_above(draw_list, positions[0], "head", color)
+        self._draw_label_above(draw_list, positions[-1], "tail", color)
+
+    @staticmethod
+    def _draw_label_above(
+        draw_list: imgui.ImDrawList,
+        position: imgui.ImVec2,
+        text: str,
+        color: int,
+    ) -> None:
+        text_size = imgui.calc_text_size(text)
+        text_pos = imgui.ImVec2(
+            position.x + (NODE_WIDTH - text_size.x) * 0.5,
+            position.y - text_size.y - 6.0,
+        )
+        draw_list.add_text(text_pos, color, text)
 
     def to_list(self) -> list[int]:
         new_list: list = []

@@ -1,11 +1,7 @@
 from imgui_bundle import imgui, ImVec2, imgui_kit
 
-from list_app.lists.circular_singly_linked_list import CircularSinglyLinkedList
-from list_app.lists.doubly_linked_list import DoublyLinkedList
 from list_app.lists.queue_fifo import QueueFIFO
 from list_app.lists.singly_linked_list import SinglyLinkedList
-from list_app.lists.stack_lifo import StackLIFO
-
 
 
 def show(store):
@@ -32,6 +28,8 @@ def show(store):
 
     if not hasattr(store, "current_list") or changed:
         store.current_list = next( v for i, v in enumerate(store.lists_option.values()) if i == store.current_option)()
+        if hasattr(store, "canvas_offset"):
+            store.canvas_offset = ImVec2(0.0, 0.0)
 
     imgui.spacing()
     imgui.spacing()

@@ -1,7 +1,33 @@
+from imgui_bundle import imgui
+
+from list_app.application.drawing import NODE_HEIGHT, NODE_WIDTH, draw_arrow
+from .node import Node
 from .singly_linked_list import SinglyLinkedList
 
 
 class DoublyLinkedList(SinglyLinkedList):
+    def _draw_links(
+        self,
+        draw_list: imgui.ImDrawList,
+        nodes: list[Node],
+        positions: list[imgui.ImVec2],
+    ) -> None:
+        color = imgui.get_color_u32(imgui.Col_.text)
+        forward_y = NODE_HEIGHT * 0.35
+        backward_y = NODE_HEIGHT * 0.65
+
+        for index in range(len(nodes) - 1):
+            left = positions[index]
+            right = positions[index + 1]
+
+            start = imgui.ImVec2(left.x + NODE_WIDTH, left.y + forward_y)
+            end = imgui.ImVec2(right.x, right.y + forward_y)
+            draw_arrow(draw_list, start, end, color)
+
+            start = imgui.ImVec2(right.x, right.y + backward_y)
+            end = imgui.ImVec2(left.x + NODE_WIDTH, left.y + backward_y)
+            draw_arrow(draw_list, start, end, color)
+
     def add_at_beginning(self, value: int) -> None:
         old_head_node = self.head
         super().add_at_beginning(value)
