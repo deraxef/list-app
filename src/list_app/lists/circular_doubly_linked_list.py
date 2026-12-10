@@ -83,6 +83,12 @@ class CircularDoublyLinkedList(DoublyLinkedList):
         if removed is None:
             return None
 
+        if self.head is self.tail:
+            self.head = None
+            self.head = None
+            self._size = 0
+            return removed
+
         if self.head.previous_node is None:
             self.head = self.tail.next_node
         elif self.tail.next_node is None:

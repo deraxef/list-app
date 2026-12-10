@@ -76,6 +76,7 @@ class DoublyLinkedList(SinglyLinkedList):
         if next_node is None: # Is tail
             if prev_node is None:
                 self.tail = None
+                self.head = None
                 self._size -= 1
                 return value
             prev_node.next_node = None

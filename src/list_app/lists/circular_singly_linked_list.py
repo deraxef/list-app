@@ -63,7 +63,7 @@ class CircularSinglyLinkedList(SinglyLinkedList):
         if self.tail is None:
             return value
 
-        if self.tail.next_node is None:
+        if self.tail.next_node is not self.head:
             self.tail.next_node = self.head
 
         return value
