@@ -31,15 +31,15 @@ def show(store):
             else "None"
         )
     else:
-        size_of_list = store.current_list._items.count_elements()
+        size_of_list = store.current_list.items.count_elements()
         tail_str = (
-            str(store.current_list._items.tail.value)
-            if store.current_list._items.tail is not None
+            str(store.current_list.items.tail.value)
+            if store.current_list.items.tail is not None
             else "None"
         )
         head_str = (
-            str(store.current_list._items.head.value)
-            if store.current_list._items.head is not None
+            str(store.current_list.items.head.value)
+            if store.current_list.items.head is not None
             else "None"
         )
 
