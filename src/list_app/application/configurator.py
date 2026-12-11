@@ -10,7 +10,7 @@ def show(store):
 
     imgui.begin_child(
         str_id="configurator",
-        size=ImVec2(context_size.x * 0.35, context_size.y - 40),
+        size=ImVec2(300, context_size.y - 40),
         child_flags=imgui.ChildFlags_.always_use_window_padding
                     | imgui.ChildFlags_.borders
     )
