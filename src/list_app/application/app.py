@@ -11,7 +11,8 @@ class Store:
     pass
 
 class App:
-    store = Store()
+    def __init__(self):
+        self.store = Store()
 
     def _root(self) -> None:
         viewport = imgui.get_main_viewport()

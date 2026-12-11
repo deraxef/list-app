@@ -33,7 +33,7 @@ def show(store):
         store.status_bar_type = 0
 
     if not hasattr(store, "current_list") or changed:
-        store.current_list = next( v for i, v in enumerate(store.lists_option.values()) if i == store.current_option)()
+        store.current_list = list(store.lists_option.values())[store.current_option]()
         if hasattr(store, "canvas_offset"):
             store.canvas_offset = ImVec2(0.0, 0.0)
 
@@ -54,7 +54,7 @@ def show(store):
         store.status_bar_msg = ""
 
     if not hasattr(store, "status_bar_action"):
-        store.status_bar_msg = ""
+        store.status_bar_action = ""
 
     if not hasattr(store, "status_bar_type"):
         store.status_bar_type = 0
