@@ -47,7 +47,7 @@ def show(store):
         return
 
     if store.status_bar_type == 0:
-        imgui.text_colored(ImVec4(255, 255, 255, 255), "[INFO]")
+        imgui.text_colored(ImVec4(0xff, 0xd7, 0x00, 255), "[INFO]")
     elif store.status_bar_type >= 1:
         imgui.text_colored(ImVec4(0, 255, 0, 255), "[SUCCESS]")
     else:
