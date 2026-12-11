@@ -99,6 +99,22 @@ class ListContractTests:
         self.assertEqual(self.list.remove_value(4), 4)
         self.assert_contents([])
 
+    def test_remove_from_end_after_removing_tail_value(self) -> None:
+        self.fill_from_end(3, 4, 7)
+
+        self.assertEqual(self.list.remove_value(7), 7)
+        self.assertEqual(self.list.remove_from_end(), 4)
+        self.assert_contents([3])
+
+    def test_reuse_after_removing_only_value(self) -> None:
+        self.list.add_at_end(5)
+
+        self.assertEqual(self.list.remove_value(5), 5)
+        self.list.add_at_beginning(6)
+        self.list.add_at_end(7)
+        self.assertEqual(self.list.remove_from_end(), 7)
+        self.assert_contents([6])
+
     def test_remove_value_missing(self) -> None:
         self.fill_from_end(3, 4, 7)
 

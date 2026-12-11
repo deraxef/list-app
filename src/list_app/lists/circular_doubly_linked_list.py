@@ -79,21 +79,29 @@ class CircularDoublyLinkedList(DoublyLinkedList):
         return removed
 
     def remove_value(self, value: int) -> int | None:
-        removed = super().remove_value(value)
-        if removed is None:
+        node = self.find(value)
+        if node is None:
             return None
 
-        if self.head is self.tail:
-            self.head = None
-            self.head = None
+        if self._size == 1:
+            self.head, self.tail = None, None
             self._size = 0
-            return removed
+            node.next_node, node.previous_node = None, None
+            return value
 
-        if self.head.previous_node is None:
-            self.head = self.tail.next_node
-        elif self.tail.next_node is None:
-            self.tail = self.head.previous_node
+        next_node = node.next_node
+        prev_node = node.previous_node
 
-        return removed
+        prev_node.next_node = next_node
+        next_node.previous_node = prev_node
+
+        if node is self.head:
+            self.head = next_node
+        if node is self.tail:
+            self.tail = prev_node
+
+        node.next_node, node.previous_node = None, None
+        self._size -= 1
+        return value
 
 

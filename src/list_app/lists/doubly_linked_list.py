@@ -80,7 +80,7 @@ class DoublyLinkedList(SinglyLinkedList):
                 self._size -= 1
                 return value
             prev_node.next_node = None
-            self.tail = old_node
+            self.tail = prev_node
             self._size -= 1
             return value
         elif prev_node is None: # Is head
