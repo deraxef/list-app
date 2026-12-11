@@ -1,6 +1,6 @@
 from typing import Any
 
-from imgui_bundle import immapp, imgui, ImVec4
+from imgui_bundle import immapp, imgui
 
 from . import title, canvas, status_bar, configurator
 

@@ -39,7 +39,7 @@ def show(store):
             else "#"
         )
 
-    imgui.text_colored(ImVec4(255, 255, 255, 255), f"(Head: {head_str} | Tail: {tail_str} | Size: {size_of_list})")
+    imgui.text_colored(ImVec4(0xff, 0xff, 0xff, 0xff), f"(Head: {head_str} | Tail: {tail_str} | Size: {size_of_list})")
     imgui.same_line()
 
     if store.status_bar_msg == "":
@@ -47,14 +47,14 @@ def show(store):
         return
 
     if store.status_bar_type == 0:
-        imgui.text_colored(ImVec4(0xff, 0xd7, 0x00, 255), "[INFO]")
+        imgui.text_colored(ImVec4(0xff, 0xd7, 0x00, 0xff), "[INFO]")
     elif store.status_bar_type >= 1:
-        imgui.text_colored(ImVec4(0, 255, 0, 255), "[SUCCESS]")
+        imgui.text_colored(ImVec4(0x00, 0xff, 0x00, 0xff), "[SUCCESS]")
     else:
-        imgui.text_colored(ImVec4(255, 0, 0, 255), "[FAIL]")
+        imgui.text_colored(ImVec4(0xff, 0x00, 0x00, 0xff), "[FAIL]")
 
     imgui.same_line()
-    imgui.text_colored(ImVec4(0,255,255,255), store.status_bar_action)
+    imgui.text_colored(ImVec4(0x00, 0xff, 0xff, 0xff), store.status_bar_action)
     imgui.same_line()
     imgui.text(store.status_bar_msg)
 

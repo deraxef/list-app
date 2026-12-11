@@ -1,7 +1,7 @@
 [project]
-name = "list-app"
+name = "Simple List Visualizer"
 version = "0.1.0"
-description = "Add your description here"
+description = "Show diagram of lists."
 readme = "README.md"
 authors = [
     { name = "deraxef", email = "38326627+deraxef@users.noreply.github.com" }

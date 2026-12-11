@@ -103,5 +103,3 @@ class DoublyLinkedList(SinglyLinkedList):
         next_node.previous_node = prev_node
         self._size -= 1
         return value
-
-

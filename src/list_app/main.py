@@ -18,20 +18,3 @@ def main():
         "Stack LIFO": StackLIFO,
     })
     app.run()
-
-
-
-    # application.wm_title("App List")
-    # application.wm_minsize(800, 600)
-    #
-    # button = tk.Button(application, text="Button 1", command=lambda: print("Button 1"))
-    # button.pack()
-    # button = tk.Button(application, text="Button 2", command=lambda: print("Button 2"))
-    # button.pack()
-    # button = tk.Button(application, text="Button 3", command=lambda: print("Button 3"))
-    #
-    # button.pack()
-
-
-    # application.mainloop()
-

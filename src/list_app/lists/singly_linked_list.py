@@ -233,7 +233,7 @@ class SinglyLinkedList:
         draw_list.add_text(text_pos, color, text)
 
     def to_list(self) -> list[int]:
-        new_list: list = []
+        new_list: list[int] = []
 
         current_node = self.head
 
