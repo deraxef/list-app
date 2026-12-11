@@ -14,10 +14,6 @@ def show(store):
     )
 
 
-    head_str = None
-    tail_str = None
-    size_of_list = 0
-
     if isinstance(store.current_list, SinglyLinkedList):
         size_of_list = store.current_list.count_elements()
         tail_str = (
