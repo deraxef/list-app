@@ -62,12 +62,12 @@ def show(store):
         if imgui.button("At beginning", button_size_0):
             store.current_list.add_at_beginning(store.int_number)
             store.status_bar_msg = f"Added value '{store.int_number}' to list as head."
-            store.status_bar_action = "[EXECUTE -> Add -> At beginning]"
+            store.status_bar_action = "[Add at beginning]"
             store.status_bar_type = 1
         if imgui.button("At end", button_size_0):
             store.current_list.add_at_end(store.int_number)
             store.status_bar_msg = f"Added value '{store.int_number}' to list as tail."
-            store.status_bar_action = "[EXECUTE -> Add -> At end]"
+            store.status_bar_action = "[Add at end]"
             store.status_bar_type = 1
 
         imgui_kit.end_group_panel()
@@ -78,7 +78,7 @@ def show(store):
         button_size_1 = ImVec2(context_size.x - (frame_padding.x * 2), 22)
         if imgui.button("Find", button_size_1):
             result = store.current_list.find(store.int_number)
-            store.status_bar_action = "[EXECUTE -> Action -> Find]"
+            store.status_bar_action = "[Find]"
             if result is not None:
                 store.status_bar_msg = f"Found number member of value '{result.value}' in a list."
                 store.status_bar_type = 1
@@ -87,7 +87,7 @@ def show(store):
                 store.status_bar_type = -1
         if imgui.button("Remove value", button_size_1):
             result = store.current_list.remove_value(store.int_number)
-            store.status_bar_action = "[EXECUTE -> Action -> Remove value]"
+            store.status_bar_action = "[Remove value]"
             if result is not None:
                 store.status_bar_msg = f"Removed value '{result}' from a list."
                 store.status_bar_type = 1
@@ -105,21 +105,21 @@ def show(store):
         button_size_2 = ImVec2(context_size.x - (frame_padding.x * 2), 22)
         if imgui.button("From beginning", button_size_2):
             result = store.current_list.remove_from_beginning()
-            store.status_bar_action = "[EXECUTE -> Remove -> From beginning]"
+            store.status_bar_action = "[Remove from beginning]"
             if result is not None:
                 store.status_bar_msg = f"Removed value '{result}' from beginning of a list."
                 store.status_bar_type = 1
             else:
-                store.status_bar_msg = f"Can't remove a value '{store.int_number}' from empty list!"
+                store.status_bar_msg = f"Can't remove a value from empty list!"
                 store.status_bar_type = -1
         if imgui.button("From end", button_size_2):
             result = store.current_list.remove_from_end()
-            store.status_bar_action = "[EXECUTE -> Remove -> From end]"
+            store.status_bar_action = "[Remove from end]"
             if result is not None:
                 store.status_bar_msg = f"Removed value '{result}' from end of a list."
                 store.status_bar_type = 1
             else:
-                store.status_bar_msg = f"Can't remove a value '{store.int_number}' from empty list!"
+                store.status_bar_msg = f"Can't remove a value from empty list!"
                 store.status_bar_type = -1
 
         imgui_kit.end_group_panel()
@@ -131,20 +131,20 @@ def show(store):
         if imgui.button("Enqueue", button_size):
             store.current_list.enqueue(store.int_number)
             store.status_bar_msg = f"Enqueued value '{store.int_number}' in queue."
-            store.status_bar_action = "[EXECUTE -> Action -> Enqueue]"
+            store.status_bar_action = "[Enqueue]"
             store.status_bar_type = 1
         if imgui.button("Dequeue", button_size):
             result = store.current_list.dequeue()
-            store.status_bar_action = "[EXECUTE -> Action -> Dequeue]"
+            store.status_bar_action = "[Dequeue]"
             if result is not None:
                 store.status_bar_msg = f"Dequeue value '{result}' from a queue."
                 store.status_bar_type = 1
             else:
-                store.status_bar_msg = f"Can't dequeue a value '{store.int_number}' from empty queue!"
+                store.status_bar_msg = f"Can't dequeue a value from empty queue!"
                 store.status_bar_type = -1
         if imgui.button("Peek", button_size):
             result = store.current_list.peek()
-            store.status_bar_action = "[EXECUTE -> Action -> Peek]"
+            store.status_bar_action = "[Peek]"
             if result is not None:
                 store.status_bar_msg = f"Peek value is '{result}'."
                 store.status_bar_type = 1
@@ -161,16 +161,16 @@ def show(store):
         if imgui.button("Push", button_size):
             store.current_list.push(store.int_number)
             store.status_bar_msg = f"Pushed value '{store.int_number}' to stack."
-            store.status_bar_action = "[EXECUTE -> Action -> Push]"
+            store.status_bar_action = "[Push]"
             store.status_bar_type = 1
         if imgui.button("Pop", button_size):
             result = store.current_list.pop()
-            store.status_bar_action = "[EXECUTE -> Action -> Pop]"
+            store.status_bar_action = "[Pop]"
             if result is not None:
                 store.status_bar_msg = f"Popped value '{result}' from a stack."
                 store.status_bar_type = 1
             else:
-                store.status_bar_msg = f"Can't pop a value '{store.int_number}' from empty stack!"
+                store.status_bar_msg = f"Can't pop a value from empty stack!"
                 store.status_bar_type = -1
 
         imgui_kit.end_group_panel()

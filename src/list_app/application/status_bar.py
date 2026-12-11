@@ -23,24 +23,24 @@ def show(store):
         tail_str = (
             str(store.current_list.tail.value)
             if store.current_list.tail is not None
-            else "None"
+            else "#"
         )
         head_str = (
             str(store.current_list.head.value)
             if store.current_list.head is not None
-            else "None"
+            else "#"
         )
     else:
         size_of_list = store.current_list.items.count_elements()
         tail_str = (
             str(store.current_list.items.tail.value)
             if store.current_list.items.tail is not None
-            else "None"
+            else "#"
         )
         head_str = (
             str(store.current_list.items.head.value)
             if store.current_list.items.head is not None
-            else "None"
+            else "#"
         )
 
     imgui.text_colored(ImVec4(255, 255, 255, 255), f"(Head: {head_str} | Tail: {tail_str} | Size: {size_of_list})")
