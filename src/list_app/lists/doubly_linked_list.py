@@ -62,6 +62,16 @@ class DoublyLinkedList(SinglyLinkedList):
         old_node.previous_node = None
         return removed
 
+    def to_list_reverse(self) -> list[int]:
+        values: list[int] = []
+        node = self.tail
+
+        for _ in range(self._size):
+            values.append(node.value)
+            node = node.previous_node
+
+        return values
+
     def remove_value(self, value: int) -> int | None:
         old_node = super().find(value)
 
